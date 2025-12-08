@@ -7,11 +7,14 @@ public class Malvado {
     private String name;
     private boolean vivo;
 
+    // Constructor
     public Malvado(String s) {
         this.hp = utils.obtenerNumeroAzar(50, 100);
         this.vivo = true;
+        this.name = name;
     }
 
+    // Get y Set
     public String getName() {
         return name;
     }
@@ -31,6 +34,7 @@ public class Malvado {
         this.vivo = vivo;
     }
 
+    // To String
     @Override
     public String toString() {
         return name + "-" + hp + "-" + vivo;

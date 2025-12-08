@@ -10,6 +10,7 @@ public class Humano {
     public Humano(String s) {
         this.hp = utils.obtenerNumeroAzar(50, 100);
         this.vivo = true;
+        this.name = name;
     }
 
     public String getName() {
