@@ -1,5 +1,9 @@
 package capitulo05.ejercicios.bloque01.marcianitos;
 
+import practicasExamen.utils;
+
+import java.util.Arrays;
+
 public class CampoBatalla {
     private Humano humanos[];
     private Malvado malvados[];
@@ -24,6 +28,13 @@ public class CampoBatalla {
     }
 
     // Getter y Setter
+    public void mezclahumanos () {
+        for (int i = 0; i < humanos.length; i++) {
+            int azar1 = utils.obtenerNumeroAzar(0, humanos.length - 1);
+            int azar2 = utils.obtenerNumeroAzar(0, humanos.length - 1);
+        }
+    }
+
     public Humano[] getHumanos() {
         return humanos;
     }
@@ -41,5 +52,16 @@ public class CampoBatalla {
     }
     public void setName(String name) {
         this.name = name;
+    }
+
+    // To String
+
+    @Override
+    public String toString() {
+        return "CampoBatalla{" +
+                "humanos=" + Arrays.toString(humanos) +
+                ", malvados=" + Arrays.toString(malvados) +
+                ", name='" + name + '\'' +
+                '}';
     }
 }
