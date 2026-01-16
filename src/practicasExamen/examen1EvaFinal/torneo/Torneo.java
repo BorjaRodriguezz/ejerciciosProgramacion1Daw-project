@@ -12,7 +12,7 @@ public class Torneo {
         inicializarJugadores();
     }
 
-    public int getNumRondas() { return numRondas; }
+    public int getNumRondas() {return numRondas; }
 
     private void inicializarJugadores() {
         Random rand = new Random();
