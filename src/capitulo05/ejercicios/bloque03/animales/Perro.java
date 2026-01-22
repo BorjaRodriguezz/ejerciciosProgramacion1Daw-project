@@ -7,8 +7,8 @@ public class Perro extends Animal{
         super();
     }
 
-    public Perro(String getName, String sonido) {
-        super(getName);
+    public Perro(String name, String sonido) {
+        super(name);
         this.sonido = sonido;
     }
 
