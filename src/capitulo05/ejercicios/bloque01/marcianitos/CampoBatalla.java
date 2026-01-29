@@ -24,7 +24,6 @@ public class CampoBatalla {
         ultimoHumano.setHp(ultimoHumano.getHp() * 2);
         Malvado ultimoMalvado = this.malvados[this.malvados.length - 1];
         ultimoMalvado.setHp(ultimoMalvado.getHp() * 2);
-
     }
 
     // Getter y Setter
@@ -64,4 +63,5 @@ public class CampoBatalla {
                 ", name='" + name + '\'' +
                 '}';
     }
+
 }
