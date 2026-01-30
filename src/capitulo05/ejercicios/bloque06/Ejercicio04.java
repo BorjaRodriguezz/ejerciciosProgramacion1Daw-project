@@ -7,7 +7,12 @@ public class Ejercicio04 {
     }
 
     static void main(String[] args) {
-        Validador validador = texto -> texto.length() > 5;
+        Validador validador = new Validador() {
+            @Override
+            public boolean validar(String texto) {
+                return texto.length() > 5;
+            }
+        };
 
         System.out.println("¿Es válido 'Sevilla'?" + validador.validar("Sevilla"));
         System.out.println("¿Es válido 'Betis'?" + validador.validar("Betis"));

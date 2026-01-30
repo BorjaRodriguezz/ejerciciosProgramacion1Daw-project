@@ -7,7 +7,12 @@ public class Ejercicio01 {
     }
 
     public static void main(String[] args) {
-        Mensaje mensaje = () -> System.out.println("Mensaje desde clase anónima.");
+        Mensaje mensaje = new Mensaje() {
+            @Override
+            public void mostrar() {
+                System.out.println("Mensaje desde clase anónima.");
+            }
+        };
 
         mensaje.mostrar();
     }
