@@ -14,5 +14,13 @@ public class Ejercicio09 {
         procesar(1, 2, (a, b) -> a + b);
         procesar(3, 4, (a, b) -> a - b);
         procesar(2, 3, (a, b) -> a * b);
+
+        Calculadora sumar = (a, b) -> a + b;
+        Calculadora restar = (a, b) -> a - b;
+        Calculadora multiplicar = (a, b) -> a * b;
+
+        procesar(3, 4, sumar);
+        procesar(2, 3, restar);
+        procesar(2, 3, multiplicar);
     }
 }
