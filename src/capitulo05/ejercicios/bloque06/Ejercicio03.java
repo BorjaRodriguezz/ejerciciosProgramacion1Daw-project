@@ -1,11 +1,9 @@
-package capitulo05.ejercicios.bloque06.ejercicio03;
+package capitulo05.ejercicios.bloque06;
 
-import cursosOnline.cursoMouredvJava.poo.Abstracion;
-
-public class Principal {
+public class Ejercicio03 {
 
     public abstract static class Empleado{
-        public abstract int calcularSalario();
+        public abstract float calcularSalario();
 
         void mostrarInfo() {
             System.out.println("Calculando salario del empleado...");
@@ -15,7 +13,7 @@ public class Principal {
     static void main(String[] args) {
         Empleado empleado = new Empleado() {
             @Override
-            public int calcularSalario() {
+            public float calcularSalario() {
                 return 77000;
             }
         };

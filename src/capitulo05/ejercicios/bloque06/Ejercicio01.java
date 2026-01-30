@@ -1,6 +1,6 @@
-package capitulo05.ejercicios.bloque06.ejercicio01;
+package capitulo05.ejercicios.bloque06;
 
-public class Principal {
+public class Ejercicio01 {
 
     interface Mensaje{
         public void mostrar();

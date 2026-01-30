@@ -1,0 +1,15 @@
+package capitulo05.ejercicios.bloque06;
+
+public class Ejercicio04 {
+
+    interface Validador {
+        boolean validar(String texto);
+    }
+
+    static void main(String[] args) {
+        Validador validador = texto -> texto.length() > 5;
+
+        System.out.println("¿Es válido 'Sevilla'?" + validador.validar("Sevilla"));
+        System.out.println("¿Es válido 'Betis'?" + validador.validar("Betis"));
+    }
+}

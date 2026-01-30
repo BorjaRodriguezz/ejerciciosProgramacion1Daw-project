@@ -1,6 +1,6 @@
-package capitulo05.ejercicios.bloque06.ejercicio02;
+package capitulo05.ejercicios.bloque06;
 
-public class Principal {
+public class Ejercicio02 {
 
     interface Operacion {
         int ejecutar(int a, int b);
