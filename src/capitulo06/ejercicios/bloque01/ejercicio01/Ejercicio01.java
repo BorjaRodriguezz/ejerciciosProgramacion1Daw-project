@@ -1,11 +1,12 @@
 package capitulo06.ejercicios.bloque01.ejercicio01;
 
-import java.util.Scanner;
+import java.util.*;
 
 public class Ejercicio01 {
 
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        List<Integer> lista = new ArrayList<>();
         int opcion;
 
         do {
@@ -37,5 +38,16 @@ public class Ejercicio01 {
         System.out.println("5- Imprimir la lista.");
     }
 
+    public static void CreacionRandom(List<Integer> lista) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Longitud de lista: ");
+        int longitud = sc.nextInt();
+        System.out.println("Valor mínimo: ");
+        int min = sc.nextInt();
+        System.out.println("Valor máximo: ");
+        int max = sc.nextInt();
 
+        lista.clear();
+
+    }
 }
