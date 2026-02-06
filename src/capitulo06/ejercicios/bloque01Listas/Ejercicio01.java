@@ -1,4 +1,4 @@
-package capitulo06.ejercicios.bloque01;
+package capitulo06.ejercicios.bloque01Listas;
 
 import java.util.*;
 
