@@ -30,7 +30,7 @@ public class Bucles {
 		boolean find = false;
 		while(!find) {
 			System.out.println(names[i]);
-			if (names[i] == "Rodri") {
+			if (names[i].equals("Rodri")) {
 				find = true;
 			}
 			i++;
@@ -43,6 +43,24 @@ public class Bucles {
 			System.out.println("Hola, Java!");
 			i++;
 		} while (i < 2);
+
+		// Control de bucles
+
+		// Break
+		for (String name: names) {
+           if (name.equals("Borja")) {
+			   System.out.println(name);
+			   break;
+			}
+		}
+
+		// Continue
+		for (i = 0;i < 5; i++) {
+			if (i == 3) {
+				continue;
+			}
+			System.out.println(i);
+		}
 
 	}
 
