@@ -9,7 +9,7 @@ public class Set {
 
         // Declaración y creación
         HashSet<String> names = new HashSet<>();
-        var numbres = new HashSet<Integer>();
+        var numbers = new HashSet<Integer>();
 
         // Tamaño
         System.out.println(names.size());
