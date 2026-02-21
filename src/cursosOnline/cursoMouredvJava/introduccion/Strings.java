@@ -43,6 +43,16 @@ public class Strings {
 		System.out.println(a == b); // true compara variables
 		System.out.println(a == c); // false
 		System.out.println(a.equals(c)); // true compara contenido
+
+		// Trim
+		System.out.println(" Hola, me llamo Borja ".trim()); // Para quitar espacios del principio y el final.
+
+		// Replace
+		System.out.println(" Hola, me llamo Borja ".replace(" ", "-")); // Remplaza texto.
+
+		// Format
+		var age = 22;
+		System.out.println(String.format("Hola, %s. Tengo %d años.", name, age)); // %s = String, %d = int, %f = float.
 	}
 
 }

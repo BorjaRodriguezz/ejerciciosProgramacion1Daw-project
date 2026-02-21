@@ -31,6 +31,7 @@ public class Arrays {
 		// numbers[2] = null; Error
 		
 		boolean[] booleans = new boolean[5];
+		System.out.println(booleans[4]);
 	}
 
 }
