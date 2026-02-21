@@ -7,7 +7,7 @@ public class Strings {
 		// Cadenas de texto
 		
 		String name = "Borja";
-		String surname = "Rodríguez";
+		String surname = "Rodriguez";
 		
 		// Operaciones básicas
 		
@@ -24,11 +24,25 @@ public class Strings {
 		// Subcadena
 		System.out.println(name.substring(2));
 		
-		//Mayúsculas y minúsculas
+		// Mayúsculas y minúsculas
 		System.out.println(name.toUpperCase());
 		System.out.println(name.toLowerCase());
 		
-		// Continua pero no lo he dado
+		// Contains
+		System.out.println("Hola, Java".contains("Borja")); // false
+		System.out.println("Hola, Java".toLowerCase().contains("java")); // Se puede escribir de esta manera tmb
+
+		// Equals
+		System.out.println(name.equals("Borja")); // true
+		System.out.println(name.equals("borja")); // false
+		System.out.println(surname.equalsIgnoreCase("rodriguez")); // No funciona con tildes!!! (true)
+
+		var a = "Borja";
+		var b = "Borja";
+		var c = new String("Borja");
+		System.out.println(a == b); // true compara variables
+		System.out.println(a == c); // false
+		System.out.println(a.equals(c)); // true compara contenido
 	}
 
 }
