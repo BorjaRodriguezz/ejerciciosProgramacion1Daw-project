@@ -1,4 +1,4 @@
-package cursosOnline.cursoMouredvJava.nivel1;
+package cursosOnline.cursoMouredvJava.nivel1.teoria;
 
 import java.util.ArrayList;
 

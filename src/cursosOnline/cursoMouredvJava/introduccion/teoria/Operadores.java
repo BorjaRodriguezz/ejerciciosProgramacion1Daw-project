@@ -1,4 +1,4 @@
-package cursosOnline.cursoMouredvJava.introduccion;
+package cursosOnline.cursoMouredvJava.introduccion.teoria;
 
 public class Operadores {
 

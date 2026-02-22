@@ -1,6 +1,5 @@
-package cursosOnline.cursoMouredvJava.nivel1;
+package cursosOnline.cursoMouredvJava.nivel1.teoria;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 
 public class Set {

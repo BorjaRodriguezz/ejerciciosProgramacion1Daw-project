@@ -1,4 +1,4 @@
-package cursosOnline.cursoMouredvJava.nivel1;
+package cursosOnline.cursoMouredvJava.nivel1.ejercicios;
 
 import java.util.Arrays;
 import java.util.*;
