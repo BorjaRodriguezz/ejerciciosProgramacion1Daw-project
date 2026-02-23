@@ -1,8 +1,5 @@
 package cursosOnline.cursoMouredvJava.nivel1.ejercicios;
 
-import capitulo05.ejercicios.bloque01.primerEjercicio.Persona;
-
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class Ej_Metodos {
@@ -91,7 +88,7 @@ public class Ej_Metodos {
         return media / array.length;
     }
 
-    // 9. Escribe un método que reciba un número y retorna su factorial.
+    // 9. Escribe una función que reciba un número y retorna su factorial.
     public static int factorial(int n){
         int factorial = 1;
         for (int i = 1; i <= n; i++){
