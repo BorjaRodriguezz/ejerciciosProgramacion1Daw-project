@@ -1,6 +1,4 @@
-package cursosOnline.cursoMouredvJava.poo;
-
-import capitulo05.ejercicios.bloque03.animales.Perro;
+package cursosOnline.cursoMouredvJava.poo.teoria;
 
 public class Polimorfismo {
 

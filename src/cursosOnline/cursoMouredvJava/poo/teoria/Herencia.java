@@ -1,4 +1,4 @@
-package cursosOnline.cursoMouredvJava.poo;
+package cursosOnline.cursoMouredvJava.poo.teoria;
 
 public class Herencia {
     static void main(String[] args) {
