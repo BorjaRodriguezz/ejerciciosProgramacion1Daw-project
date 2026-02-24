@@ -1,4 +1,4 @@
-package examenes.examen20260116;
+package examenes.EVA1.examen20260116;
 
 import java.util.Random;
 

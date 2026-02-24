@@ -1,4 +1,4 @@
-package practicasExamen.EVA1.examen1EvaFinal;
+package examenes.EVA1.examen1EvaFinal;
 
 import java.util.Random;
 

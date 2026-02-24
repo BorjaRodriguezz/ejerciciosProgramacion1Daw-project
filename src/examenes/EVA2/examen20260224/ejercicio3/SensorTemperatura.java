@@ -1,0 +1,44 @@
+package examenes.EVA2.examen20260224.ejercicio3;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SensorTemperatura {
+
+    // 1. La lista de suscriptores (listeners)
+    private List<TemperaturaListener> listeners;
+    private double temperatura;
+
+    public SensorTemperatura() {
+        // Inicializamos la lista vacía al crear el sensor
+        this.listeners = new ArrayList<>();
+        this.temperatura = 20.0; // Temperatura normal inicial
+    }
+
+    // 2. Función para AGREGAR un listener (Suscribirse)
+    public void addTemperaturaListener(TemperaturaListener listener) {
+        listeners.add(listener);
+    }
+
+    // 4. Función que simula la acción que puede producir el evento
+    public void cambiarTemperatura(double nuevaTemperatura) {
+        this.temperatura = nuevaTemperatura;
+        System.out.println("Sensor: La temperatura ha cambiado a " + temperatura + "ºC.");
+
+        // Si la temperatura pasa de 80 grados, ¡disparamos el evento!
+        if (temperatura > 80.0) {
+            dispararEventoAlarma();
+        }
+    }
+
+    // 5. Función privado para notificar a todos los de la lista
+    private void dispararEventoAlarma() {
+        // Creamos el paquete de información
+        TemperaturaEvent evento = new TemperaturaEvent(temperatura, "Sobrecalentamiento detectado, guardando registro..." + "\nRegistro completado.");
+
+        // Recorremos la lista y avisamos uno por uno
+        for (TemperaturaListener listener : listeners) {
+            listener.temperaturaCritica(evento);
+        }
+    }
+}

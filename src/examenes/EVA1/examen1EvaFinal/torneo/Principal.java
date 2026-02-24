@@ -1,4 +1,4 @@
-package practicasExamen.EVA1.examen1EvaFinal.torneo;
+package examenes.EVA1.examen1EvaFinal.torneo;
 
 public class Principal {
     public static void main(String[] args) {

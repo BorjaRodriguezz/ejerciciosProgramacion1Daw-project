@@ -1,0 +1,4 @@
+puerto=8080
+maxUsuarios=150
+timeout=30
+modoProduccion=true
