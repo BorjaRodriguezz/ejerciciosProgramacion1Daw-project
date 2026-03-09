@@ -22,7 +22,7 @@ public class Pelota extends Actor {
         if (x < 0 || x > Arkanoid.ancho - ancho) {
             vx = -vx;
         }
-        if (y < 0)  {
+        if (y < 0 ||  y > Arkanoid.alto - alto)  {
             vy = -vy;
         }
     }
