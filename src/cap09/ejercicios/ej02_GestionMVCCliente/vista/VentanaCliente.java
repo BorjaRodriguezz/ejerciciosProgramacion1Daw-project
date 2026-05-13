@@ -86,6 +86,7 @@ public class VentanaCliente extends JFrame {
 		contentPane.add(lblNewLabel_1, gbc_lblNewLabel_1);
 		
 		jtfId = new JTextField();
+		jtfId.setEditable(false);
 		GridBagConstraints gbc_jtfId = new GridBagConstraints();
 		gbc_jtfId.insets = new Insets(0, 0, 5, 0);
 		gbc_jtfId.fill = GridBagConstraints.HORIZONTAL;
@@ -206,22 +207,22 @@ public class VentanaCliente extends JFrame {
 		contentPane.add(panel, gbc_panel);
 		
 		JButton btnNewButton_2 = new JButton("");
+		btnNewButton_2.addActionListener(e -> cargarRegistro(ControladorCliente.getPrimero()));
 		btnNewButton_2.setIcon(new ImageIcon("C:\\Users\\Xborj\\IdeaProjects\\tutorialjava2025-26\\src\\tutorialJava\\capitulo9_AWT_SWING\\res\\gotostart.png"));
 		panel.add(btnNewButton_2);
 		
 		JButton btnNewButton_1 = new JButton("");
-		btnNewButton_1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
+		btnNewButton_1.addActionListener(e -> cargarAnteriorRegistro());
 		btnNewButton_1.setIcon(new ImageIcon("C:\\Users\\Xborj\\IdeaProjects\\tutorialjava2025-26\\src\\tutorialJava\\capitulo9_AWT_SWING\\res\\previous.png"));
 		panel.add(btnNewButton_1);
 		
 		JButton btnNewButton = new JButton("");
+		btnNewButton.addActionListener(e -> cargarSiguienteRegistro());
 		btnNewButton.setIcon(new ImageIcon("C:\\Users\\Xborj\\IdeaProjects\\tutorialjava2025-26\\src\\tutorialJava\\capitulo9_AWT_SWING\\res\\next.png"));
 		panel.add(btnNewButton);
 		
 		JButton button = new JButton("");
+		button.addActionListener(e -> cargarRegistro(ControladorCliente.getUltimo()));
 		button.setIcon(new ImageIcon("C:\\Users\\Xborj\\IdeaProjects\\tutorialjava2025-26\\src\\tutorialJava\\capitulo9_AWT_SWING\\res\\gotoend.png"));
 		panel.add(button);
 		
@@ -239,8 +240,7 @@ public class VentanaCliente extends JFrame {
 
 	}
 	
-	private void cargarPrimerRegistro() {
-		Cliente c = ControladorCliente.getPrimero();
+	private void cargarRegistro(Cliente c) {
 		if (c != null) {
 			jtfId.setText("" + c.getId());
 			jtfNombre.setText(c.getNombre());
@@ -251,6 +251,14 @@ public class VentanaCliente extends JFrame {
 			jtfFechaNac.setText(sdf.format(c.getFechaNac()));
 			checkActivo.setSelected(c.isActivo());
 		}
+	}
+	
+	private void cargarSiguienteRegistro() {
+		cargarRegistro(ControladorCliente.getSiguiente(Integer.parseInt(jtfId.getText())));
+	}
+	
+	private void cargarAnteriorRegistro() {
+		cargarRegistro(ControladorCliente.getAnterior(Integer.parseInt(jtfId.getText())));
 	}
 
 }
