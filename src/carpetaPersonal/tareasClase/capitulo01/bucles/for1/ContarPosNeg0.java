@@ -15,7 +15,7 @@ public class ContarPosNeg0 {
 
         // Bucle para contar números
 
-        for (int i = 0; true; i++) {
+        while (true) {
             System.out.println("Introduzca un número (0 para salir): ");
             int num = sc.nextInt();
 

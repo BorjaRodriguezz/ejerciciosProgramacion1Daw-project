@@ -1,6 +1,6 @@
 package cap05.ejercicios.blo03ClasesMetodos.figuras;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
 
         Figura figuras[] = new Figura[2];

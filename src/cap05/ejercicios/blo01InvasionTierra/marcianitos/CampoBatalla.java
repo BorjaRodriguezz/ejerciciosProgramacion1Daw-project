@@ -31,6 +31,11 @@ public class CampoBatalla {
         for (int i = 0; i < humanos.length; i++) {
             int azar1 = utils.obtenerNumeroAzar(0, humanos.length - 1);
             int azar2 = utils.obtenerNumeroAzar(0, humanos.length - 1);
+            
+            // Intercambiamos el humano en la posición azar1 con el de azar2
+            Humano temp = humanos[azar1];
+            humanos[azar1] = humanos[azar2];
+            humanos[azar2] = temp;
         }
     }
 

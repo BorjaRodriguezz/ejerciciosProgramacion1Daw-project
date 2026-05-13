@@ -4,11 +4,13 @@ import java.util.Scanner;
 
 public class PeticionNumeros {
 
-    // Avisamos con "throws" que esta función es peligrosa y puede lanzar esta excepción
+    // Avisamos con "throws" que esta función es peligrosa y puede lanzar esta
+    // excepción
     public static void pideNumeroPar() throws NumeroImparException {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Introduce un número par: ");
         int numero = scanner.nextInt();
+        scanner.close(); // Lo cerramos aquí porque ya no necesitamos leer más
 
         // Lógica de validación: si el resto de dividir entre 2 no es 0, es impar
         if (numero % 2 != 0) {

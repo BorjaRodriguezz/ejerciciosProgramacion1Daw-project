@@ -46,10 +46,10 @@ public class Ej_Operadores {
 		System.out.println(2 > 5 || 4 <= 3); // false
 		
 		// 7. Combina ambos operadores lógicos.
-		System.out.println((1 < 5 || 3 > 6) && (1 < 6 || 3 > 2));
+		System.out.println((1 > 5 || 6 > 3) && (1 > 6 || 3 > 2));
 		
 		// 8. Imprime alguna negación.
-		System.out.println(!(3 + 2 == 5));
+		System.out.println(!(3 + 2 == 6));
 		
 		// 9. Imprime 3 ejemplos de uso de operadores unirarios.
 		System.out.println(++a);

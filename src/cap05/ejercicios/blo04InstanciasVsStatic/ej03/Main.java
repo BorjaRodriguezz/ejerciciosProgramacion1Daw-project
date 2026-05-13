@@ -5,9 +5,9 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Total inicial: " + Usuario.getTotalUsuarios());
 
-        Usuario u1 = new Usuario("Ana");
+        new Usuario("Ana");
         Usuario u2 = new Usuario("Luis");
-        Usuario u3 = new Usuario("Maria");
+        new Usuario("Maria");
 
         System.out.println("Verificación: Hay " + Usuario.getTotalUsuarios() + " usuarios.");
 

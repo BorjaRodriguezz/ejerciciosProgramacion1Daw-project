@@ -72,12 +72,13 @@ public class VentanaGestionMaterias extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		GridBagLayout gbl_contentPane = new GridBagLayout();
-		gbl_contentPane.columnWidths = new int[]{0, 0, 0, 0, 0};
-		gbl_contentPane.rowHeights = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-		gbl_contentPane.columnWeights = new double[]{0.0, 1.0, 0.0, 0.0, Double.MIN_VALUE};
-		gbl_contentPane.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
+		gbl_contentPane.columnWidths = new int[] { 0, 0, 0, 0, 0 };
+		gbl_contentPane.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+		gbl_contentPane.columnWeights = new double[] { 0.0, 1.0, 0.0, 0.0, Double.MIN_VALUE };
+		gbl_contentPane.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+				Double.MIN_VALUE };
 		contentPane.setLayout(gbl_contentPane);
-		
+
 		JLabel titulo = new JLabel("Gestión de Materias");
 		titulo.setFont(new Font("Tahoma", Font.BOLD, 13));
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -87,7 +88,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_titulo.gridx = 0;
 		gbc_titulo.gridy = 0;
 		contentPane.add(titulo, gbc_titulo);
-		
+
 		JLabel labCentro = new JLabel("Centro:");
 		labCentro.setFont(new Font("Tahoma", Font.BOLD, 10));
 		labCentro.setHorizontalAlignment(SwingConstants.CENTER);
@@ -97,8 +98,8 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labCentro.gridx = 0;
 		gbc_labCentro.gridy = 1;
 		contentPane.add(labCentro, gbc_labCentro);
-		
-		jcbCentro = new JComboBox();
+
+		jcbCentro = new JComboBox<>();
 		GridBagConstraints gbc_comboBoxCentro = new GridBagConstraints();
 		gbc_comboBoxCentro.insets = new Insets(0, 0, 5, 5);
 		gbc_comboBoxCentro.fill = GridBagConstraints.HORIZONTAL;
@@ -106,7 +107,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_comboBoxCentro.gridy = 1;
 		contentPane.add(jcbCentro, gbc_comboBoxCentro);
 		jcbCentro.removeAllItems();
-		
+
 		JButton btnCargarNiveles = new JButton("Cargar niveles");
 		btnCargarNiveles.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -119,7 +120,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_btnCargarNiveles.gridx = 2;
 		gbc_btnCargarNiveles.gridy = 1;
 		contentPane.add(btnCargarNiveles, gbc_btnCargarNiveles);
-		
+
 		JLabel labNivel = new JLabel("Nivel:");
 		labNivel.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labNivel = new GridBagConstraints();
@@ -128,15 +129,15 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labNivel.gridx = 0;
 		gbc_labNivel.gridy = 2;
 		contentPane.add(labNivel, gbc_labNivel);
-		
-		jcbNivel = new JComboBox();
+
+		jcbNivel = new JComboBox<>();
 		GridBagConstraints gbc_comboBoxNivel = new GridBagConstraints();
 		gbc_comboBoxNivel.insets = new Insets(0, 0, 5, 5);
 		gbc_comboBoxNivel.fill = GridBagConstraints.HORIZONTAL;
 		gbc_comboBoxNivel.gridx = 1;
 		gbc_comboBoxNivel.gridy = 2;
 		contentPane.add(jcbNivel, gbc_comboBoxNivel);
-		
+
 		JButton btnCargarMaterias = new JButton("Cargar materias");
 		btnCargarMaterias.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -149,7 +150,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_btnCargarMaterias.gridx = 2;
 		gbc_btnCargarMaterias.gridy = 2;
 		contentPane.add(btnCargarMaterias, gbc_btnCargarMaterias);
-		
+
 		JLabel labMateria = new JLabel("Materia:");
 		labMateria.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labMateria = new GridBagConstraints();
@@ -158,15 +159,15 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labMateria.gridx = 0;
 		gbc_labMateria.gridy = 3;
 		contentPane.add(labMateria, gbc_labMateria);
-		
-		jcbMateria = new JComboBox();
+
+		jcbMateria = new JComboBox<>();
 		GridBagConstraints gbc_comboBoxMateria = new GridBagConstraints();
 		gbc_comboBoxMateria.insets = new Insets(0, 0, 5, 5);
 		gbc_comboBoxMateria.fill = GridBagConstraints.HORIZONTAL;
 		gbc_comboBoxMateria.gridx = 1;
 		gbc_comboBoxMateria.gridy = 3;
 		contentPane.add(jcbMateria, gbc_comboBoxMateria);
-		
+
 		JButton btnVerMateria = new JButton("Ver materias");
 		btnVerMateria.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -179,7 +180,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_btnVerMateria.gridx = 2;
 		gbc_btnVerMateria.gridy = 3;
 		contentPane.add(btnVerMateria, gbc_btnVerMateria);
-		
+
 		JLabel labDatos = new JLabel("Datos de la materia");
 		labDatos.setFont(new Font("Tahoma", Font.BOLD, 11));
 		labDatos.setHorizontalAlignment(SwingConstants.CENTER);
@@ -188,7 +189,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labDatos.gridx = 1;
 		gbc_labDatos.gridy = 4;
 		contentPane.add(labDatos, gbc_labDatos);
-		
+
 		JLabel labId = new JLabel("id:");
 		labId.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labId = new GridBagConstraints();
@@ -197,7 +198,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labId.gridx = 0;
 		gbc_labId.gridy = 5;
 		contentPane.add(labId, gbc_labId);
-		
+
 		jtfId = new JTextField();
 		jtfId.setEnabled(false);
 		GridBagConstraints gbc_jtfId = new GridBagConstraints();
@@ -208,7 +209,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_jtfId.gridy = 5;
 		contentPane.add(jtfId, gbc_jtfId);
 		jtfId.setColumns(10);
-		
+
 		JLabel labNombre = new JLabel("Nombre:");
 		labNombre.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labNombre = new GridBagConstraints();
@@ -217,7 +218,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labNombre.gridx = 0;
 		gbc_labNombre.gridy = 6;
 		contentPane.add(labNombre, gbc_labNombre);
-		
+
 		jtfNombre = new JTextField();
 		GridBagConstraints gbc_jtfNombre = new GridBagConstraints();
 		gbc_jtfNombre.gridwidth = 3;
@@ -227,7 +228,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_jtfNombre.gridy = 6;
 		contentPane.add(jtfNombre, gbc_jtfNombre);
 		jtfNombre.setColumns(10);
-		
+
 		JLabel labCodigo = new JLabel("Código:");
 		labCodigo.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labCodigo = new GridBagConstraints();
@@ -236,7 +237,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labCodigo.gridx = 0;
 		gbc_labCodigo.gridy = 7;
 		contentPane.add(labCodigo, gbc_labCodigo);
-		
+
 		jtfCodigo = new JTextField();
 		GridBagConstraints gbc_jtfCodigo = new GridBagConstraints();
 		gbc_jtfCodigo.gridwidth = 3;
@@ -246,7 +247,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_jtfCodigo.gridy = 7;
 		contentPane.add(jtfCodigo, gbc_jtfCodigo);
 		jtfCodigo.setColumns(10);
-		
+
 		JLabel labUrl = new JLabel("URL Classroom:");
 		labUrl.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labUrl = new GridBagConstraints();
@@ -255,7 +256,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labUrl.gridx = 0;
 		gbc_labUrl.gridy = 8;
 		contentPane.add(labUrl, gbc_labUrl);
-		
+
 		jtfUrlClassroom = new JTextField();
 		GridBagConstraints gbc_jtfUrlClassroom = new GridBagConstraints();
 		gbc_jtfUrlClassroom.gridwidth = 3;
@@ -265,7 +266,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_jtfUrlClassroom.gridy = 8;
 		contentPane.add(jtfUrlClassroom, gbc_jtfUrlClassroom);
 		jtfUrlClassroom.setColumns(10);
-		
+
 		JLabel labFechaIni = new JLabel("Fecha Inicio:");
 		labFechaIni.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_labFechaIni = new GridBagConstraints();
@@ -274,7 +275,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_labFechaIni.gridx = 0;
 		gbc_labFechaIni.gridy = 9;
 		contentPane.add(labFechaIni, gbc_labFechaIni);
-		
+
 		jtfFechaInicio = new JTextField();
 		GridBagConstraints gbc_jtfFechaInicio = new GridBagConstraints();
 		gbc_jtfFechaInicio.gridwidth = 3;
@@ -284,7 +285,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_jtfFechaInicio.gridy = 9;
 		contentPane.add(jtfFechaInicio, gbc_jtfFechaInicio);
 		jtfFechaInicio.setColumns(10);
-		
+
 		checkAdmiteMatricula = new JCheckBox("");
 		GridBagConstraints gbc_chckbxNewCheckBox = new GridBagConstraints();
 		gbc_chckbxNewCheckBox.anchor = GridBagConstraints.EAST;
@@ -292,7 +293,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_chckbxNewCheckBox.gridx = 0;
 		gbc_chckbxNewCheckBox.gridy = 10;
 		contentPane.add(checkAdmiteMatricula, gbc_chckbxNewCheckBox);
-		
+
 		JLabel lblNewLabel_6 = new JLabel("Admite matrícula");
 		lblNewLabel_6.setFont(new Font("Tahoma", Font.BOLD, 10));
 		GridBagConstraints gbc_lblNewLabel_6 = new GridBagConstraints();
@@ -301,7 +302,7 @@ public class VentanaGestionMaterias extends JFrame {
 		gbc_lblNewLabel_6.gridx = 1;
 		gbc_lblNewLabel_6.gridy = 10;
 		contentPane.add(lblNewLabel_6, gbc_lblNewLabel_6);
-		
+
 		JButton btnGuardar = new JButton("Guardar");
 		btnGuardar.setFont(new Font("Tahoma", Font.BOLD, 10));
 		btnGuardar.addActionListener(new ActionListener() {
@@ -317,36 +318,36 @@ public class VentanaGestionMaterias extends JFrame {
 
 		cargarListaCentros();
 	}
-	
+
 	private void cargarListaCentros() {
 		List<CentroEducativo> lista = ControladorCentro.findAll();
-		for(CentroEducativo c : lista) {
+		for (CentroEducativo c : lista) {
 			this.jcbCentro.addItem(c);
 		}
 	}
-	
+
 	private void cargarNivelesDeCentro() {
 		CentroEducativo c = (CentroEducativo) this.jcbCentro.getSelectedItem();
 		this.jcbNivel.removeAllItems();
 		List<Nivel> niveles = ControladorNivel.findAllNivel(c.getId());
-		for(Nivel n : niveles) {
+		for (Nivel n : niveles) {
 			this.jcbNivel.addItem(n);
 		}
 	}
-	
+
 	private void cargarMaterias() {
 		Nivel n = (Nivel) this.jcbNivel.getSelectedItem();
 		this.jcbMateria.removeAllItems();
 		List<Materia> materias = ControladorMateria.findAllByIdNivel(n.getId());
-		for(Materia m : materias) {
+		for (Materia m : materias) {
 			this.jcbMateria.addItem(m);
 		}
 	}
-	
+
 	private void cargarDatosMateria() {
 		Materia m = (Materia) this.jcbMateria.getSelectedItem();
-		
-		if(m != null) {
+
+		if (m != null) {
 			this.jtfId.setText("" + m.getId());
 			this.jtfCodigo.setText(m.getCodigo());
 			this.jtfNombre.setText(m.getNombre());
@@ -355,21 +356,21 @@ public class VentanaGestionMaterias extends JFrame {
 			this.checkAdmiteMatricula.setSelected(m.isAdmiteMatricula());
 		}
 	}
-	
+
 	private void guardarMateria() {
-		
+
 		if (!isCodigoValido()) {
 			JOptionPane.showMessageDialog(null, "El código indicado no tiene al menos tres letras");
 			return;
 		}
-		
+
 		if (!isUrlValida()) {
 			JOptionPane.showMessageDialog(null, "La url debe comenzar por http o https");
 			return;
 		}
-		
+
 		Materia m = new Materia();
-		
+
 		m.setId(Integer.parseInt(this.jtfId.getText()));
 		m.setCodigo(this.jtfCodigo.getText());
 		m.setNombre(this.jtfNombre.getText());
@@ -380,35 +381,34 @@ public class VentanaGestionMaterias extends JFrame {
 			e.printStackTrace();
 		}
 		m.setAdmiteMatricula(this.checkAdmiteMatricula.isSelected());
-		
+
 		if (ControladorMateria.modificar(m) == 1) {
 			JOptionPane.showMessageDialog(null, "Modificado correctamente");
-		}
-		else {
-			JOptionPane.showMessageDialog(null, "NO se ha modificado correctamente");			
+		} else {
+			JOptionPane.showMessageDialog(null, "NO se ha modificado correctamente");
 		}
 	}
-	
+
 	/**
 	 * 
 	 * @return
 	 */
-	private boolean isCodigoValido () {
+	private boolean isCodigoValido() {
 		String codigo = this.jtfCodigo.getText();
 		int contLetras = 0;
-		
+
 		for (int i = 0; i < codigo.length(); i++) {
 			if (Character.isLetter(codigo.charAt(i))) {
 				contLetras++;
 			}
 		}
-		
+
 		if (contLetras > 2) {
 			return true;
 		}
 		return false;
 	}
-	
+
 	private boolean isUrlValida() {
 		String url = this.jtfUrlClassroom.getText().toUpperCase();
 		if (url.startsWith("HTTP") || url.startsWith("HTTPS")) {

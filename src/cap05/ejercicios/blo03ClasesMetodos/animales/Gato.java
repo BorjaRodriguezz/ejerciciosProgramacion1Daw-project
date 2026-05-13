@@ -10,7 +10,7 @@ public class Gato extends Animal{
 
 
     public Gato(String name, String sonido) {
-        this.getName = name;
+        super(name);
         this.sonido = sonido;
     }
 

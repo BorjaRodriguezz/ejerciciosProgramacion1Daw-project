@@ -12,7 +12,7 @@ public class Ej_Condicionales {
         var age = 17;
         if (age >= 18) {
             System.out.println("El usuario puede votar.");
-        } else  {
+        } else {
             System.out.println("El usuario no puede votar.");
         }
 
@@ -23,7 +23,8 @@ public class Ej_Condicionales {
             System.out.println(num1 + " es mayor a " + num2);
         } else if (num1 < num2) {
             System.out.println(num2 + " es mayor a " + num1);
-        } else System.out.println(num1 + " es igual a " + num2);
+        } else
+            System.out.println(num1 + " es igual a " + num2);
 
         // 3. Dado un número verifica si es positivo, negativo o cero.
         var numN = -5;
@@ -31,19 +32,23 @@ public class Ej_Condicionales {
             System.out.println(numN + " es negativo.");
         } else if (numN > 0) {
             System.out.println(numN + " es positivo.");
-        } else  System.out.println(numN + " es neutro.");
+        } else
+            System.out.println(numN + " es neutro.");
 
         // 4. Crea un programa que diga si un número es par o impar.
         if (num2 % 2 == 0) {
             System.out.println(num2 + " es par.");
-        } else System.out.println(num2 + " es impar.");
+        } else
+            System.out.println(num2 + " es impar.");
 
         // 5. Verifica si un número está en el rango de 1 a 100.
         if (numN > 0 && numN < 101) {
             System.out.println(numN + " está en el rango.");
-        } else System.out.println(numN + " no está en el rango.");
+        } else
+            System.out.println(numN + " no está en el rango.");
 
-        // 6. Declara una variable con el día de la semana y muestra su nombre en consola.
+        // 6. Declara una variable con el día de la semana y muestra su nombre en
+        // consola.
         System.out.println("Introduce numero dia de la semana (1-7)");
         var opc = sc.nextInt();
 
@@ -76,10 +81,10 @@ public class Ej_Condicionales {
 
         // 9. Crea un programa que diga si una letra es vocal o consonante.
         char letra = 'a';
-        char letra2 = 'z';
         if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u') {
             System.out.println(letra + " es vocal.");
-        } else System.out.println(letra + " es consonante.");
+        } else
+            System.out.println(letra + " es consonante.");
 
         // 10. Crea un programa con tres variables y muestra la mayor.
         if (num1 > num2 && num1 > numN) {
@@ -89,5 +94,6 @@ public class Ej_Condicionales {
         } else if (numN > num1 && numN > num2) {
             System.out.println(numN + " es mayor a " + num2 + " y " + num1);
         }
+        sc.close();
     }
 }

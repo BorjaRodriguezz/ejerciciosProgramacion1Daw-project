@@ -1,6 +1,5 @@
 package cap09.ejercicios.bloque01;
 
-import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -19,14 +18,13 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
-import javax.swing.border.EmptyBorder;
 
 public class VentanaCRUDCoche extends JFrame {
 
     // 1º - Componentes gráficos
     private JTextField jtfId, jtfIdFabricante, jtfBastidor, jtfModelo, jtfColor;
     private JButton btnPrimero, btnAnterior, btnSiguiente, btnUltimo, btnNuevo, btnGuardar, btnEliminar;
-    
+
     private Connection conexion;
 
     public VentanaCRUDCoche() {
@@ -34,10 +32,10 @@ public class VentanaCRUDCoche extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(500, 300);
         this.setLayout(new GridBagLayout());
-        
+
         conectarBD();
         inicializarComponentes();
-        
+
         // 3º - Al iniciar, cargar el primer registro
         cargarPrimerRegistro();
     }
@@ -66,20 +64,35 @@ public class VentanaCRUDCoche extends JFrame {
         jtfColor = new JTextField(15);
 
         // Añadimos etiquetas y campos a la ventana
-        gbc.gridx = 0; gbc.gridy = 0; this.add(new JLabel("ID:"), gbc);
-        gbc.gridx = 1; this.add(jtfId, gbc);
-        
-        gbc.gridx = 0; gbc.gridy = 1; this.add(new JLabel("ID Fabricante:"), gbc);
-        gbc.gridx = 1; this.add(jtfIdFabricante, gbc);
-        
-        gbc.gridx = 0; gbc.gridy = 2; this.add(new JLabel("Bastidor:"), gbc);
-        gbc.gridx = 1; this.add(jtfBastidor, gbc);
-        
-        gbc.gridx = 0; gbc.gridy = 3; this.add(new JLabel("Modelo:"), gbc);
-        gbc.gridx = 1; this.add(jtfModelo, gbc);
-        
-        gbc.gridx = 0; gbc.gridy = 4; this.add(new JLabel("Color:"), gbc);
-        gbc.gridx = 1; this.add(jtfColor, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        this.add(new JLabel("ID:"), gbc);
+        gbc.gridx = 1;
+        this.add(jtfId, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        this.add(new JLabel("ID Fabricante:"), gbc);
+        gbc.gridx = 1;
+        this.add(jtfIdFabricante, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        this.add(new JLabel("Bastidor:"), gbc);
+        gbc.gridx = 1;
+        this.add(jtfBastidor, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        this.add(new JLabel("Modelo:"), gbc);
+        gbc.gridx = 1;
+        this.add(jtfModelo, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        this.add(new JLabel("Color:"), gbc);
+        gbc.gridx = 1;
+        this.add(jtfColor, gbc);
 
         // --- Creación de los Botones ---
         JPanel panelBotonesNav = new JPanel(new FlowLayout());
@@ -102,8 +115,14 @@ public class VentanaCRUDCoche extends JFrame {
         panelBotonesAccion.add(btnGuardar);
         panelBotonesAccion.add(btnEliminar);
 
-        gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 2; this.add(panelBotonesNav, gbc);
-        gbc.gridx = 0; gbc.gridy = 6; gbc.gridwidth = 2; this.add(panelBotonesAccion, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        gbc.gridwidth = 2;
+        this.add(panelBotonesNav, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        gbc.gridwidth = 2;
+        this.add(panelBotonesAccion, gbc);
 
         // 6º - Configurar ToolTips
         btnPrimero.setToolTipText("Cargar primer registro");
@@ -136,7 +155,7 @@ public class VentanaCRUDCoche extends JFrame {
                 jtfBastidor.setText(rs.getString("bastidor"));
                 jtfModelo.setText(rs.getString("modelo"));
                 jtfColor.setText(rs.getString("color"));
-                
+
                 comprobarEstadoBotones(); // 4º y 5º
                 return true;
             }
@@ -157,13 +176,15 @@ public class VentanaCRUDCoche extends JFrame {
     }
 
     private boolean cargarRegistroAnterior() {
-        if (jtfId.getText().isEmpty()) return false;
+        if (jtfId.getText().isEmpty())
+            return false;
         int idActual = Integer.parseInt(jtfId.getText());
         return cargarRegistro("SELECT * FROM coche WHERE id < " + idActual + " ORDER BY id DESC LIMIT 1");
     }
 
     private boolean cargarRegistroSiguiente() {
-        if (jtfId.getText().isEmpty()) return false;
+        if (jtfId.getText().isEmpty())
+            return false;
         int idActual = Integer.parseInt(jtfId.getText());
         return cargarRegistro("SELECT * FROM coche WHERE id > " + idActual + " ORDER BY id ASC LIMIT 1");
     }
@@ -171,12 +192,14 @@ public class VentanaCRUDCoche extends JFrame {
     // 4º y 5º - Deshabilitar botones lógicamente
     private void comprobarEstadoBotones() {
         if (jtfId.getText().isEmpty()) {
-            btnPrimero.setEnabled(false); btnAnterior.setEnabled(false);
-            btnSiguiente.setEnabled(false); btnUltimo.setEnabled(false);
+            btnPrimero.setEnabled(false);
+            btnAnterior.setEnabled(false);
+            btnSiguiente.setEnabled(false);
+            btnUltimo.setEnabled(false);
             return;
         }
         int idActual = Integer.parseInt(jtfId.getText());
-        
+
         try {
             Statement st = conexion.createStatement();
             // Comprobar si hay menores (Anterior/Primero)
@@ -192,7 +215,7 @@ public class VentanaCRUDCoche extends JFrame {
             boolean haySiguientes = rsNext.getInt(1) > 0;
             btnSiguiente.setEnabled(haySiguientes);
             btnUltimo.setEnabled(haySiguientes);
-            
+
             st.close();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -229,7 +252,7 @@ public class VentanaCRUDCoche extends JFrame {
                 pst.setString(3, jtfBastidor.getText());
                 pst.setString(4, jtfModelo.getText());
                 pst.setString(5, jtfColor.getText());
-                
+
                 pst.executeUpdate();
                 jtfId.setText(String.valueOf(nuevoId)); // Cargamos el nuevo ID en pantalla
                 JOptionPane.showMessageDialog(this, "Registro insertado correctamente.");
@@ -244,25 +267,29 @@ public class VentanaCRUDCoche extends JFrame {
                 pst.setString(3, jtfModelo.getText());
                 pst.setString(4, jtfColor.getText());
                 pst.setInt(5, Integer.parseInt(jtfId.getText()));
-                
+
                 pst.executeUpdate();
                 JOptionPane.showMessageDialog(this, "Registro modificado correctamente.");
                 pst.close();
             }
             comprobarEstadoBotones(); // Refrescamos los botones por si es un registro nuevo
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Error al guardar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error al guardar: " + ex.getMessage(), "Error",
+                    JOptionPane.ERROR_MESSAGE);
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Por favor, introduce números válidos en los campos ID y Fabricante.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Por favor, introduce números válidos en los campos ID y Fabricante.",
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     // 9º - Botón Eliminar
     private void eliminarRegistro() {
-        if (jtfId.getText().isEmpty()) return;
+        if (jtfId.getText().isEmpty())
+            return;
 
-        int confirmacion = JOptionPane.showOptionDialog(this, "¿Seguro que deseas eliminar este coche?", "Confirmar Borrado", 
-                            JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, new Object[]{"Sí", "No"}, "No");
+        int confirmacion = JOptionPane.showOptionDialog(this, "¿Seguro que deseas eliminar este coche?",
+                "Confirmar Borrado",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, new Object[] { "Sí", "No" }, "No");
 
         if (confirmacion == JOptionPane.YES_OPTION) {
             try {
@@ -282,7 +309,9 @@ public class VentanaCRUDCoche extends JFrame {
                     }
                 }
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(this, "Error al eliminar. Posible restricción (constraint): " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this,
+                        "Error al eliminar. Posible restricción (constraint): " + ex.getMessage(), "Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }

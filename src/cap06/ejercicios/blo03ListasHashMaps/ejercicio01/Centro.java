@@ -56,5 +56,7 @@ public class Centro {
         for (Alumno al : listaAlumnos) {
             System.out.println(al);
         }
+
+        sc.close();
     }
 }

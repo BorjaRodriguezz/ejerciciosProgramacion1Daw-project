@@ -1,7 +1,5 @@
 package carpetaPersonal.examenesPrueba.SIngletonListenerRecursividad;
 
-import cursosOnline.cursoMouredvJava.poo.teoria.Abstracion;
-
 public class Pantalla implements BateriaBaja.BateriaBajaListener {
 
     @Override

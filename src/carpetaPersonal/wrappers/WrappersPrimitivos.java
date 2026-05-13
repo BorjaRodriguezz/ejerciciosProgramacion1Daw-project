@@ -7,7 +7,7 @@ public class WrappersPrimitivos {
     public static void main (String args[]) {
 
         // Wrapper para el tipo de datos "int"
-        Integer integer = new Integer(15);
+        Integer integer = Integer.valueOf(15);
         System.out.println("\nForma rápida de creación de un Integer: " + Integer.valueOf(15));
         System.out.println("Valor entero de 15: " + integer.intValue());
         System.out.println("Valor long de 15: " + integer.longValue());

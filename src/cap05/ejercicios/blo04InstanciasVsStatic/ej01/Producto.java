@@ -13,6 +13,10 @@ public class Producto {
         contador++;
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
     // FUNCIÓN ESTÁTICA: Se puede llamar sin crear objetos (Producto.obtenerContador())
     public static int obtenerContador() {
         return contador;

@@ -7,9 +7,9 @@ public class Main {
         System.out.println("Inicio: " + Producto.obtenerContador());
 
         // 2. Creamos instancias
-        Producto p1 = new Producto("Leche");
-        Producto p2 = new Producto("Pan");
-        Producto p3 = new Producto("Huevos");
+        new Producto("Leche");
+        new Producto("Pan");
+        new Producto("Huevos");
 
         // 3. Verificamos el contador. Debería ser 3.
         // Fíjate que accedemos usando el nombre de la CLASE, no del objeto (p1.obtener...)

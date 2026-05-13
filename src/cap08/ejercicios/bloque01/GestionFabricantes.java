@@ -15,12 +15,14 @@ public class GestionFabricantes {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             // Connection para obtener acceso a la BBDD.
-            Connection conexion = (Connection) DriverManager.getConnection("jdbc:mysql://localhost:3330/tutorialjavacoches?serverTimezone=UTC", "root", "1234");
+            Connection conexion = (Connection) DriverManager
+                    .getConnection("jdbc:mysql://localhost:3330/tutorialjavacoches?serverTimezone=UTC", "root", "1234");
 
             // Statement para poder ejecutar una consulta.
             Statement s = (Statement) conexion.createStatement();
 
-            // Se realiza a través de Statement a traves de ResultSet, que funciona como consulta.
+            // Se realiza a través de Statement a traves de ResultSet, que funciona como
+            // consulta.
             ResultSet rs = s.executeQuery("select * from fabricante");
 
             while (rs.next()) {
@@ -39,6 +41,7 @@ public class GestionFabricantes {
         }
     }
 
+    @SuppressWarnings("unused")
     private static void ConsultaFabricantePropiedades() {
 
         String driver = JDBCPropiedades.getProperty("JDBC_DRIVER_CLASS");
@@ -52,12 +55,14 @@ public class GestionFabricantes {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             // Connection para obtener acceso a la BBDD.
-            Connection conexion = (Connection) DriverManager.getConnection("jdbc:mysql://localhost:3330/tutorialjavacoches?serverTimezone=UTC", "root", "1234");
+            Connection conexion = (Connection) DriverManager
+                    .getConnection("jdbc:mysql://localhost:3330/tutorialjavacoches?serverTimezone=UTC", "root", "1234");
 
             // Statement para poder ejecutar una consulta.
             Statement s = (Statement) conexion.createStatement();
 
-            // Se realiza a través de Statement a traves de ResultSet, que funciona como consulta.
+            // Se realiza a través de Statement a traves de ResultSet, que funciona como
+            // consulta.
             ResultSet rs = s.executeQuery("select * from fabricante");
 
             while (rs.next()) {
@@ -97,7 +102,8 @@ public class GestionFabricantes {
 
         Class.forName(driver);
 
-        return (Connection) DriverManager.getConnection ("jdbc:mysql://" + host + "/" + schema + properties, user, password);
+        return (Connection) DriverManager.getConnection("jdbc:mysql://" + host + "/" + schema + properties, user,
+                password);
     }
 
     private static int getSiguienteIdValidoFabricante(Connection conn) throws SQLException {
@@ -112,7 +118,7 @@ public class GestionFabricantes {
         return 1;
     }
 
-    private static void realizaInsert (Connection conn) throws SQLException {
+    private static void realizaInsert(Connection conn) throws SQLException {
 
         Statement s = (Statement) conn.createStatement();
 
@@ -127,8 +133,8 @@ public class GestionFabricantes {
         s.close();
     }
 
-    private static void realizaUpdate (Connection conn, String cif,
-                                       String nomFabri, int id) throws SQLException {
+    private static void realizaUpdate(Connection conn, String cif,
+            String nomFabri, int id) throws SQLException {
 
         Statement s = (Statement) conn.createStatement();
 
@@ -143,7 +149,7 @@ public class GestionFabricantes {
         s.close();
     }
 
-    private static void realizaDelete (Connection conn, int id) throws SQLException {
+    private static void realizaDelete(Connection conn, int id) throws SQLException {
 
         Statement s = (Statement) conn.createStatement();
 
@@ -180,6 +186,9 @@ public class GestionFabricantes {
                     realizaDelete(conn, 1);
             }
         } while (opcion != 0);
+
+        sc.close();
+        conn.close();
     }
 
 }

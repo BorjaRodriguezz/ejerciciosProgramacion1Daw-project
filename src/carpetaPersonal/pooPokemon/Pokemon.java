@@ -1,10 +1,9 @@
 package carpetaPersonal.pooPokemon;
 
-import jdk.jshell.execution.Util;
 import practicasExamen.utils;
 
 public class Pokemon {
-//     Definimos como es un pokemon.
+    // Definimos como es un pokemon.
 
     // Atributos (Las características)
     String name; // Ej: Pikachu
@@ -12,13 +11,13 @@ public class Pokemon {
     int hp; // Ej: 100;
 
     // Constructor
-    public Pokemon(String name,String tipo) {
+    public Pokemon(String name, String tipo) {
         this.name = name;
         this.tipo = tipo;
         this.hp = 100;
     }
 
-//     Metodo para atacar.
+    // Metodo para atacar.
     public void atacar(String nameAtk, Pokemon enemigo) {
         System.out.println(this.name + " usó " + nameAtk + ".");
         enemigo.recibirDano(5 * utils.obtenerNumeroAzar(1, 5));

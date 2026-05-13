@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class List {
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
 
         // Declaración y creación
         ArrayList<String> names = new ArrayList<>();
@@ -25,7 +25,7 @@ public class List {
 
         // Modificar elementos
         names.set(0, "Sevi");
-        System.out.println(names.getFirst());
+        System.out.println(names.get(0));
 
         // Eliminar elementos
         names.remove(2);

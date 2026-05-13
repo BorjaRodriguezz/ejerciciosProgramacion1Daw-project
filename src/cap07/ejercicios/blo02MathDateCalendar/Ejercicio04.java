@@ -8,6 +8,7 @@ import java.text.ParseException;
 
 public class Ejercicio04 {
 
+    @SuppressWarnings("deprecation")
     public static void main(String[] args) {
 
         // SOLICITUD DE DATOS
@@ -36,7 +37,8 @@ public class Ejercicio04 {
             System.out.println("-----------------");
 
             // MES
-            System.out.println("Mes (Date):     " + (fechaDate.getMonth() + 1)); // Se suma 1 porque enero lo detecta como 0.
+            System.out.println("Mes (Date):     " + (fechaDate.getMonth() + 1)); // Se suma 1 porque enero lo detecta
+                                                                                 // como 0.
             System.out.println("Mes (Calendar): " + (fechaCalendar.get(Calendar.MONTH) + 1));
             System.out.println("-----------------");
 
@@ -47,7 +49,8 @@ public class Ejercicio04 {
 
             // HORA
             System.out.println("Hora (Date):     " + fechaDate.getHours());
-            System.out.println("Hora (Calendar): " + fechaCalendar.get(Calendar.HOUR_OF_DAY)); // Usamos HOUR_OF_DAY para formato 24h
+            System.out.println("Hora (Calendar): " + fechaCalendar.get(Calendar.HOUR_OF_DAY)); // Usamos HOUR_OF_DAY
+                                                                                               // para formato 24h
             System.out.println("-----------------");
 
             // MINUTO
@@ -59,7 +62,6 @@ public class Ejercicio04 {
             System.out.println("Segundo (Date):     " + fechaDate.getSeconds());
             System.out.println("Segundo (Calendar): " + fechaCalendar.get(Calendar.SECOND));
             System.out.println("-----------------");
-
 
             // OPERACIONES CON CALENDAR (Suma y Resta)
             // El objeto Calendar se va modificando en cada paso. Es acumulativo.

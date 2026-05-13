@@ -25,7 +25,7 @@ public class Ejercicio05 {
 
         // 4. Calcular la diferencia
         // La forma más fiable en Calendar es convertir todo a milisegundos y restar
-        long milisRoma = calRoma.getTimeInMillis();
+
 
         // OJO: Calendar.getTimeInMillis() devuelve el tiempo UTC (universal).
         // Para sacar la diferencia "visual" de horas locales (offset), necesitamos

@@ -7,12 +7,9 @@ import java.sql.SQLException;
 
 import java.sql.Connection;
 import java.sql.Statement;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 
 public class Ejemplo03_EjemplosInsertUpdateyDeleteConPreparedStatement {
 
-	
 	/**
 	 * 
 	 * @return
@@ -29,125 +26,114 @@ public class Ejemplo03_EjemplosInsertUpdateyDeleteConPreparedStatement {
 
 		Class.forName(driver);
 
-		return (Connection) DriverManager.getConnection ("jdbc:mysql://" + host + "/" + schema + properties, user, password);
+		return (Connection) DriverManager.getConnection("jdbc:mysql://" + host + "/" + schema + properties, user,
+				password);
 	}
-	
-	
-	
+
 	/**
 	 * 
 	 * @return
-	 * @throws SQLException 
+	 * @throws SQLException
 	 */
 	private static int getSiguienteIdValidoConcesionario(Connection conn) throws SQLException {
 		Statement s = conn.createStatement();
 		ResultSet rs = s.executeQuery("select max(id) as maximoId "
 				+ "from tutorialjavacoches.concesionario");
-	
+
 		if (rs.next()) {
 			return rs.getInt(1) + 1;
 		}
-		
+
 		return 1;
 	}
-	
-	
 
 	/**
-	 * @throws SQLException 
+	 * @throws SQLException
 	 * 
 	 */
-	private static void realizaSelect (Connection conn) throws SQLException {
-				
+	private static void realizaSelect(Connection conn) throws SQLException {
+
 		PreparedStatement ps = conn.prepareStatement(
 				"select * from tutorialjavacoches.concesionario "
-				+ "where LOWER(localidad) = ? and LOWER(nombre) like ?");
+						+ "where LOWER(localidad) = ? and LOWER(nombre) like ?");
 		ps.setString(1, "lucena");
 		ps.setString(2, "%hermanos%");
 
 		ResultSet rs = ps.executeQuery();
- 		
+
 		// Navegación del objeto ResultSet
-		while (rs.next()) { 
-			System.out.println (rs.getInt("id") + " " + rs.getString ("cif")+ 
-					" " + rs.getString("nombre") + " " + rs.getString("localidad")); 
+		while (rs.next()) {
+			System.out.println(rs.getInt("id") + " " + rs.getString("cif") +
+					" " + rs.getString("nombre") + " " + rs.getString("localidad"));
 		}
-	   
-		rs.close();		
+
+		rs.close();
 		ps.close();
 	}
-	
-	
-	
+
 	/**
-	 * @throws SQLException 
+	 * @throws SQLException
 	 * 
 	 */
-	private static void realizaInsert (Connection conn) throws SQLException {
-				
+	private static void realizaInsert(Connection conn) throws SQLException {
+
 		PreparedStatement ps = conn.prepareStatement(
 				"insert into tutorialjavacoches.concesionario "
-				+ "(id, cif, nombre, localidad) "
-				+ "values (?, ?, ?, ?)");
+						+ "(id, cif, nombre, localidad) "
+						+ "values (?, ?, ?, ?)");
 		ps.setInt(1, getSiguienteIdValidoConcesionario(conn));
 		ps.setString(2, "111111B");
 		ps.setString(3, "Hermanos O'Bryan");
 		ps.setString(4, "Lucena");
 
 		int filasAfectadas = ps.executeUpdate();
-	   
+
 		System.out.println("Filas afectadas: " + filasAfectadas);
-		
+
 		ps.close();
 	}
-	
 
 	/**
-	 * @throws SQLException 
+	 * @throws SQLException
 	 * 
 	 */
-	private static void realizaUpdate (Connection conn, String nombreMod,
+	private static void realizaUpdate(Connection conn, String nombreMod,
 			String localidadMod, int idMod) throws SQLException {
-				
+
 		PreparedStatement ps = conn.prepareStatement("update tutorialjavacoches.concesionario "
 				+ "set nombre = ?, "
 				+ "localidad = ? "
-				+ "where id = ?"); 
+				+ "where id = ?");
 		ps.setString(1, "Concesionario kk");
 		ps.setString(2, "kk");
 		ps.setInt(3, 22);
-	
 
 		int filasAfectadas = ps.executeUpdate();
-		
-	   
+
 		System.out.println("Filas afectadas: " + filasAfectadas);
-		
+
 		ps.close();
 	}
-	
-	
 
 	/**
-	 * @throws SQLException 
+	 * @throws SQLException
 	 * 
 	 */
-	private static void realizaDelete (Connection conn, int idMod) throws SQLException {
-				
+	private static void realizaDelete(Connection conn, int idMod) throws SQLException {
+
 		PreparedStatement ps = conn.prepareStatement("Delete from "
 				+ "tutorialjavacoches.concesionario "
-				+ "where id = ?"); 
+				+ "where id = ?");
 
 		ps.setInt(1, 22);
-		
+
 		int filasAfectadas = ps.executeUpdate();
-	   
+
 		System.out.println("Filas afectadas: " + filasAfectadas);
-		
+
 		ps.close();
 	}
-	
-	
+
 	/**
 	 * 
 	 * @param args
@@ -161,16 +147,15 @@ public class Ejemplo03_EjemplosInsertUpdateyDeleteConPreparedStatement {
 			realizaInsert(conn);
 			realizaUpdate(conn, "Concesionario José María", "Lucena", 22);
 			realizaDelete(conn, 22);
-			
+
 			conn.close();
-		
+
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		
-	}
 
+	}
 
 }
